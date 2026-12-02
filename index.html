@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f2f1e9" />
     <meta
       name="description"
-      content="A quiet little studio for exploring what a machine sees in your images."
+      content="A little field guide to the second stories hidden in your photographs. Explore image classification with Fieldwork."
     />
     <title>Fieldwork — Image classifier</title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
@@ -15,6 +15,8 @@
     <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
     <script defer src="app.js"></script>
+    <script defer src="story-motion.js"></script>
+    <script type="module" src="hero-scene.js"></script>
   </head>
   <body>
     <div class="page-shell">
@@ -31,33 +33,83 @@
           <span class="topbar-divider" aria-hidden="true"></span>
           <span>NO. 001</span>
         </div>
-        <a class="about-link" href="#about">About the model <span aria-hidden="true">↗</span></a>
+        <div class="topbar-actions">
+          <button class="utility-button" id="shortcuts-button" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+            <span aria-hidden="true">⌘</span><span class="utility-label">Shortcuts</span>
+          </button>
+          <button class="utility-button" id="theme-button" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15.1Z" /></svg>
+          </button>
+          <a class="about-link" href="#about">About the model <span aria-hidden="true">↗</span></a>
+        </div>
       </header>
 
       <main>
         <section class="intro" aria-labelledby="page-title">
           <div class="intro-copy">
-            <p class="eyebrow"><span class="eyebrow-line"></span> A small experiment in seeing</p>
-            <h1 id="page-title">What do you<br /><em>see</em> in this?</h1>
+            <p class="eyebrow"><span class="eyebrow-line"></span> A field guide to looking closer</p>
+            <h1 id="page-title">Every picture<br />has a <em>second story.</em></h1>
             <p class="intro-description">
-              Drop in a picture. We’ll ask a tiny neural network what it thinks is there.
-              No uploads, no black box—just a curious second opinion.
+              A familiar photograph can hold a thousand possibilities. Let a little on-device intelligence take a look—and decide what you see in the results.
             </p>
+            <div class="hero-actions">
+              <button class="button button-dark hero-cta" id="hero-cta" type="button">
+                <span>Start with a photo</span><span aria-hidden="true">↗</span>
+              </button>
+              <a class="story-link" href="#story">Take the scenic route <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-proof"><span class="proof-spark" aria-hidden="true">✳</span> PRIVATE BY NATURE <span class="proof-divider"></span> CURIOUS BY DESIGN</div>
           </div>
-          <div class="intro-aside" aria-label="Classifier information">
-            <span class="aside-index">01 / 03</span>
-            <span class="aside-rule"></span>
-            <span class="aside-copy">LOOK<br />CLOSER</span>
-            <span class="aside-spark" aria-hidden="true">✳</span>
-          </div>
+          <figure class="hero-art" id="hero-art" aria-label="An animated three-dimensional field study of a leaf, with orbiting details">
+            <div class="hero-art-wash" aria-hidden="true"></div>
+            <div class="hero-scene-fallback" aria-hidden="true">
+              <div class="fallback-halo"></div>
+              <div class="fallback-frame"><span class="fallback-sun"></span><span class="fallback-stem"></span><span class="fallback-leaf leaf-one"></span><span class="fallback-leaf leaf-two"></span><span class="fallback-ground"></span></div>
+              <span class="fallback-orbit orbit-a"></span><span class="fallback-orbit orbit-b"></span>
+            </div>
+            <canvas id="hero-canvas" aria-hidden="true"></canvas>
+            <span class="scene-label scene-label-top"><span class="scene-label-dot"></span> FIELD STUDY&nbsp; / &nbsp;01</span>
+            <span class="scene-label scene-label-bottom">AN ORDINARY LEAF<br /><em>ANOTHER WAY OF SEEING</em></span>
+            <span class="scene-coordinate coordinate-one" aria-hidden="true">44° 58′ N</span>
+            <span class="scene-coordinate coordinate-two" aria-hidden="true">LOOK / AGAIN</span>
+            <span class="scene-index" aria-hidden="true">FIG. 001 <span>—</span> A STUDY IN PERSPECTIVE</span>
+          </figure>
         </section>
 
-        <section class="workbench" aria-label="Image classification workspace">
+        <section class="story-path" id="story" aria-labelledby="story-title">
+          <div class="story-heading story-reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Three small acts of looking</p>
+            <h2 id="story-title">The story is in <em>the shift.</em></h2>
+          </div>
+          <div class="story-steps">
+            <article class="story-step story-reveal">
+              <span class="story-step-index">01 <span>—</span> THE FRAME</span>
+              <span class="story-glyph glyph-frame" aria-hidden="true"><i></i></span>
+              <h3>Bring your point of view.</h3>
+              <p>Choose the photo that made you pause. It stays right here, on your device.</p>
+            </article>
+            <article class="story-step story-reveal">
+              <span class="story-step-index">02 <span>—</span> THE FIRST LOOK</span>
+              <span class="story-glyph glyph-orbit" aria-hidden="true"><i></i></span>
+              <h3>Meet another way of seeing.</h3>
+              <p>A small image model looks for familiar patterns—then offers a handful of possibilities.</p>
+            </article>
+            <article class="story-step story-reveal">
+              <span class="story-step-index">03 <span>—</span> THE AFTERIMAGE</span>
+              <span class="story-glyph glyph-note" aria-hidden="true"><i>✳</i></span>
+              <h3>Keep the interpretation yours.</h3>
+              <p>Compare its first impression with your own. The most interesting answer might be between them.</p>
+            </article>
+          </div>
+          <a class="story-downlink" href="#workbench"><span>THE STUDIO IS JUST BELOW</span><span aria-hidden="true">↓</span></a>
+        </section>
+
+        <section class="workbench story-reveal" id="workbench" aria-label="Image classification workspace">
           <div class="image-column">
             <div class="section-heading">
               <span class="step-number">01</span>
               <h2>Your image</h2>
-              <span class="section-hint">JPG, PNG, WEBP, GIF · MAX 20 MB</span>
+              <span class="section-hint">UP TO 12 · 20 MB EACH</span>
             </div>
 
             <div class="image-card" id="drop-zone">
@@ -66,8 +118,10 @@
                 id="image-input"
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/gif"
+                multiple
                 aria-label="Choose an image to classify"
               />
+              <input class="visually-hidden" id="camera-input" type="file" accept="image/*" capture="environment" aria-label="Take a photo" />
               <div class="empty-state" id="empty-state">
                 <div class="upload-illustration" aria-hidden="true">
                   <span class="illustration-sun"></span>
@@ -77,10 +131,15 @@
                   <span class="illustration-plus">+</span>
                 </div>
                 <p class="empty-title">A picture, any picture.</p>
-                <p class="empty-copy">Drop it here, or browse your files</p>
-                <button class="button button-dark" id="browse-button" type="button">
-                  <span>Choose an image</span><span aria-hidden="true">↗</span>
-                </button>
+                <p class="empty-copy">Drop up to 12 photos, or bring in a whole set</p>
+                <div class="upload-actions">
+                  <button class="button button-dark" id="browse-button" type="button">
+                    <span>Choose photos</span><span aria-hidden="true">↗</span>
+                  </button>
+                  <button class="button button-soft" id="camera-button" type="button">
+                    <span aria-hidden="true">◎</span> Take a photo
+                  </button>
+                </div>
                 <p class="privacy-note"><span aria-hidden="true">⌑</span> Your image stays on this device</p>
               </div>
               <div class="preview-state" id="preview-state" hidden>
@@ -99,6 +158,17 @@
               <span class="caption-marker" aria-hidden="true"></span>
               <span id="image-caption-text">A good subject is clear, centered, and well lit.</span>
             </p>
+            <div class="session-queue" id="session-queue" hidden>
+              <div class="queue-heading">
+                <span>THIS SESSION <span id="queue-count">0</span></span>
+                <div class="queue-tools">
+                  <button class="subtle-button" id="compare-button" type="button" disabled>Compare <span id="compare-count">0</span></button>
+                  <button class="subtle-button" id="session-export-button" type="button" disabled>Export session</button>
+                  <button class="subtle-button" id="clear-session-button" type="button">Clear all</button>
+                </div>
+              </div>
+              <ol class="queue-list" id="queue-list" aria-label="Images in this session"></ol>
+            </div>
           </div>
 
           <div class="results-column">
@@ -134,6 +204,27 @@
                 </button>
               </div>
               <div class="results-content" id="results-content" hidden>
+                <div class="result-toolbar">
+                  <label class="topk-control" for="topk-select">
+                    SHOW
+                    <select id="topk-select" aria-label="Number of predictions">
+                      <option value="4">4 guesses</option>
+                      <option value="6">6 guesses</option>
+                      <option value="10">10 guesses</option>
+                    </select>
+                  </label>
+                  <div class="result-actions">
+                    <button class="result-action" id="favorite-button" type="button" aria-pressed="false" title="Save this result">
+                      <span class="action-icon" aria-hidden="true">☆</span><span class="action-label">Save</span>
+                    </button>
+                    <button class="result-action" id="copy-button" type="button" title="Copy the results">
+                      <span class="action-icon" aria-hidden="true">⧉</span><span class="action-label">Copy</span>
+                    </button>
+                    <button class="result-action result-share" id="share-button" type="button" title="Make a share card">
+                      <span class="action-icon" aria-hidden="true">↗</span><span class="action-label">Share</span>
+                    </button>
+                  </div>
+                </div>
                 <div class="best-guess">
                   <span class="best-guess-label"><span class="best-guess-dot"></span> MOST LIKELY</span>
                   <div class="best-guess-row">
@@ -160,6 +251,30 @@
           </div>
         </section>
 
+        <section class="history-section" id="history-section" aria-labelledby="history-title">
+          <div class="history-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Your private collection</p>
+              <h2 id="history-title">Recent discoveries <span id="history-count">0</span></h2>
+            </div>
+            <div class="history-tools">
+              <label class="history-search">
+                <span class="visually-hidden">Search saved discoveries</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+                <input id="history-search" type="search" placeholder="Find a discovery" autocomplete="off" />
+              </label>
+              <button class="subtle-button" id="export-button" type="button" disabled>Export CSV</button>
+              <button class="subtle-button" id="backup-button" type="button" disabled>Backup</button>
+              <button class="subtle-button" id="import-button" type="button">Restore backup</button>
+              <input class="visually-hidden" id="backup-input" type="file" accept="application/json,.json" aria-label="Choose a Fieldwork backup file" />
+              <button class="subtle-button" id="clear-history-button" type="button" disabled>Clear</button>
+            </div>
+          </div>
+          <div class="history-grid" id="history-grid"></div>
+          <p class="history-empty" id="history-empty">Your saved discoveries stay on this device. Save a result to start a collection.</p>
+          <p class="history-status" id="history-status" role="status">Saved on this device only · never uploaded</p>
+        </section>
+
         <section class="bottom-notes" id="about" aria-label="About this experiment">
           <div class="note-card note-about">
             <span class="note-number">A</span>
@@ -183,5 +298,28 @@
         <span>FIELDWORK STUDIO <span class="footer-year">© 2026</span></span>
       </footer>
     </div>
+    <dialog class="shortcuts-dialog" id="shortcuts-dialog" aria-labelledby="shortcuts-title">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">A few quick moves</p><h2 id="shortcuts-title">Keyboard shortcuts</h2></div>
+        <button class="icon-button dialog-close" id="close-shortcuts" type="button" aria-label="Close keyboard shortcuts">×</button>
+      </div>
+      <dl class="shortcut-list">
+        <div><dt>Open photos</dt><dd><kbd>Ctrl / ⌘</kbd><kbd>U</kbd></dd></div>
+        <div><dt>Search collection</dt><dd><kbd>/</kbd></dd></div>
+        <div><dt>Previous / next photo</dt><dd><kbd>←</kbd><kbd>→</kbd></dd></div>
+        <div><dt>Share the current result</dt><dd><kbd>Ctrl / ⌘</kbd><kbd>⇧</kbd><kbd>S</kbd></dd></div>
+        <div><dt>Show this guide</dt><dd><kbd>?</kbd></dd></div>
+        <div><dt>Close a panel</dt><dd><kbd>Esc</kbd></dd></div>
+      </dl>
+    </dialog>
+    <dialog class="compare-dialog" id="compare-dialog" aria-labelledby="compare-title">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">Two perspectives</p><h2 id="compare-title">Side by side</h2></div>
+        <button class="icon-button dialog-close" id="close-compare" type="button" aria-label="Close comparison">×</button>
+      </div>
+      <div class="compare-grid" id="compare-grid"></div>
+      <p class="compare-note">Same model, different frames. Confidence is a score—not certainty.</p>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
